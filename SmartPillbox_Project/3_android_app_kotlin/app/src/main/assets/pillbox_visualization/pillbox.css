@@ -1,0 +1,186 @@
+/* Android WebView compatible pillbox stylesheet
+   No CSS custom properties (var()) so older Android System WebView can render colors.
+*/
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: transparent;
+    overflow-x: hidden;
+    font-family: Arial, Roboto, sans-serif;
+}
+
+.visualization {
+    display: block;
+    width: 100%;
+    min-height: 300px;
+    padding: 4px;
+}
+
+svg.box {
+    display: block;
+    width: 100%;
+    height: 260px;
+    max-height: none;
+    overflow: visible;
+}
+
+/* Main body */
+.shadow-el { fill: rgba(20, 24, 31, 0.12); }
+.front { fill: #2fa89b; }
+.side { fill: #238a7f; }
+.rim { fill: #1f7d73; }
+.recess { fill: #14343a; }
+.pad { fill: #2c6e68; }
+.pad-ripple {
+    fill: none;
+    stroke: #6df0d2;
+    stroke-width: 2;
+    opacity: 0;
+}
+.lid-top { fill: #46c2b4; }
+.lid-front { fill: #3bb1a4; }
+.lid-side { fill: #2c978b; }
+.lid[data-inner="1"] .lid-top { fill: #1b766c; }
+.lid[data-inner="1"] .lid-front { fill: #2c978b; }
+.pill-a { fill: #ffd36b; }
+.pill-b { fill: #ff8f8f; }
+.handle { fill: #2c978b; }
+
+/* Touch sensor */
+svg.box[data-touch="1"] .pad { fill: #6df0d2; }
+svg.box[data-touch="1"] .pad-ripple {
+    animation: pillbox-ripple 1.1s ease-out infinite;
+}
+
+/* LED */
+.led-rim { fill: #1a4f4a; }
+.led-dome { fill: #bfe9e3; }
+.led-ring {
+    fill: none;
+    stroke: #ffd54a;
+    stroke-width: 2;
+    opacity: 0;
+}
+svg.box[data-led="solid"] .led-dome { fill: #ffd54a; }
+svg.box[data-led="blink"] .led-dome {
+    fill: #ff5a5a;
+    animation: pillbox-led-blink 0.3s steps(2, start) infinite;
+}
+svg.box[data-led="solid"] .led-ring {
+    animation: pillbox-ripple 1.4s ease-out infinite;
+}
+svg.box[data-led="blink"] .led-ring {
+    stroke: #ff5a5a;
+    animation: pillbox-ripple 0.6s ease-out infinite;
+}
+
+/* Buzzer and sound waves */
+.bz-body { fill: #123f3b; }
+.bz-grille {
+    stroke: #3bb1a4;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    opacity: 0.8;
+}
+.wave {
+    fill: none;
+    stroke: #3b6fd6;
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0;
+}
+svg.box[data-buzz="slow"] .wave {
+    animation: pillbox-wave-slow 1s infinite;
+}
+svg.box[data-buzz="fast"] .wave {
+    stroke: #dc2626;
+    animation: pillbox-wave-fast 0.45s infinite;
+}
+svg.box[data-buzz="slow"] #waves .wave:nth-child(2) {
+    animation-delay: 0.08s;
+}
+svg.box[data-buzz="slow"] #waves .wave:nth-child(3) {
+    animation-delay: 0.16s;
+}
+svg.box[data-buzz="fast"] #waves .wave:nth-child(2) {
+    animation-delay: 0.08s;
+}
+svg.box[data-buzz="fast"] #waves .wave:nth-child(3) {
+    animation-delay: 0.16s;
+}
+svg.box[data-buzz="slow"] .body {
+    animation: pillbox-shake-slow 1s infinite;
+}
+svg.box[data-buzz="fast"] .body {
+    animation: pillbox-shake-fast 0.09s linear infinite alternate;
+}
+
+/* Refill button */
+.rb-ring { fill: #1a4f4a; }
+.rb-cap { fill: #3bb1a4; }
+svg.box[data-refill="1"] .rb-cap { fill: #9333ea; }
+
+/* Pill taken animation */
+.pill-fly { opacity: 0; }
+.pill-fly.go { animation: pillbox-fly 1.2s ease-out forwards; }
+
+/* Dark theme */
+:root[data-theme="dark"] .front { fill: #1f8076; }
+:root[data-theme="dark"] .side { fill: #186a62; }
+:root[data-theme="dark"] .rim { fill: #155c55; }
+:root[data-theme="dark"] .lid-top { fill: #2c9d90; }
+:root[data-theme="dark"] .lid-front { fill: #26897e; }
+:root[data-theme="dark"] .lid-side { fill: #1d7167; }
+:root[data-theme="dark"] .lid[data-inner="1"] .lid-top { fill: #11544d; }
+:root[data-theme="dark"] .recess { fill: #0a1c20; }
+:root[data-theme="dark"] .pad { fill: #245a55; }
+:root[data-theme="dark"] .led-rim { fill: #0f3a36; }
+:root[data-theme="dark"] .led-dome { fill: #2c615b; }
+:root[data-theme="dark"] .bz-body { fill: #0a2623; }
+:root[data-theme="dark"] .shadow-el { fill: rgba(0, 0, 0, 0.35); }
+
+/* Animations */
+@keyframes pillbox-ripple {
+    0% { opacity: 0.8; transform: scale(0.7); }
+    100% { opacity: 0; transform: scale(2.2); }
+}
+@keyframes pillbox-led-blink {
+    50% { fill: #bfe9e3; }
+}
+@keyframes pillbox-wave-slow {
+    0%, 100% { opacity: 0; }
+    4% { opacity: 1; }
+    30% { opacity: 0; }
+}
+@keyframes pillbox-wave-fast {
+    0%, 100% { opacity: 0; }
+    30% { opacity: 1; }
+}
+@keyframes pillbox-shake-fast {
+    from { transform: translateX(-1.4px); }
+    to { transform: translateX(1.4px); }
+}
+@keyframes pillbox-shake-slow {
+    0%, 15%, 100% { transform: translateX(0); }
+    3%, 9% { transform: translateX(-1.6px); }
+    6%, 12% { transform: translateX(1.6px); }
+}
+@keyframes pillbox-fly {
+    0% { opacity: 1; transform: translate(0, 0); }
+    70% { opacity: 1; transform: translate(6px, -44px); }
+    100% { opacity: 0; transform: translate(10px, -60px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pad-ripple,
+    .led-ring,
+    .led-dome,
+    .wave,
+    .body,
+    .pill-fly {
+        animation: none !important;
+    }
+}

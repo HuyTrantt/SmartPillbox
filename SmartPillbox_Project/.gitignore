@@ -1,0 +1,22 @@
+# Secrets
+1_firmware_esp32/include/secrets.h
+3_android_app_kotlin/app/google-services.json
+2_firebase_backend/service-account*.json
+.env
+.env.*
+
+# PlatformIO
+1_firmware_esp32/.pio/
+1_firmware_esp32/.vscode/
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+
+# Node
+2_firebase_backend/node_modules/
+2_firebase_backend/lib/
+2_firebase_backend/.firebase/

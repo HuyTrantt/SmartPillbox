@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Smart Pillbox</string>
+    <string name="notification_channel_name">Cảnh báo hộp thuốc</string>
+    <string name="notification_channel_desc">Nhắc uống thuốc, mở sai giờ, quên uống thuốc, pin yếu và mất kết nối</string>
+</resources>

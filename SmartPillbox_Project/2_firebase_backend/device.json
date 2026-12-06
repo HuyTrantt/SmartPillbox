@@ -1,0 +1,48 @@
+{
+  "devices": {
+    "pillbox_001": {
+      "commands": {
+        "ackAlarmAt": 0,
+        "testBuzzerAt": 0,
+        "testLedAt": 0
+      },
+      "config": {
+        "buzzerEnabled": true,
+        "confirmMode": 0,
+        "ledEnabled": true,
+        "missedTimeoutMin": 5,
+        "refillMode": false,
+        "revision": 0,
+        "schedule1": "--:--",
+        "schedule2": "--:--",
+        "updatedAt": 0
+      },
+      "configAck": {
+        "appliedAt": 0,
+        "revision": 0,
+        "status": "PENDING"
+      },
+      "events": {},
+      "meta": {
+        "createdAt": 0,
+        "deviceName": "Smart Pillbox",
+        "ownerUid": "YuzzCBPFDOh11cK1v2oJrv0x2CQ2",
+        "deviceUid": "xNDhcabsQtdLxdaYTYlbbuI5XEj1",
+        "schemaVersion": 1,
+        "connectionType": "ESP32"
+      },
+      "telemetry": {
+        "batteryPercent": 0,
+        "buzzerActive": false,
+        "lastSeenAt": 0,
+        "ledActive": false,
+        "lidOpen": false,
+        "refillMode": false,
+        "state": "WAITING",
+        "timeSynced": false,
+        "touchActive": false,
+        "wifiRssi": 0
+      }
+    }
+  }
+}
